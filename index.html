@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEB 12. Sınıf TYT–AYT Matematik Hazırbulunuşluk Sınavı ve A4 Karne Sistemi</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- ÜST GEZİNTİ ÇUBUĞU -->
+  <header class="topbar no-print">
+    <div class="topbar-brand">
+      <div class="topbar-crest">MEB</div>
+      <div>
+        <div class="topbar-title">12. Sınıf TYT–AYT Matematik Hazırbulunuşluk Sınavı</div>
+        <div class="topbar-sub">9., 10. ve 11. Sınıf Kazanım Tarama · Her Kazanım 4 Soru · %75 Başarı Eşiği · A4 PDF Karne</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="sheetStatusPill" class="status-pill pill-warn">E-Tablo: Kurulum Bekliyor</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnOpenSettings">⚙️ E-Tablo &amp; Öğretmen Paneli</button>
+    </div>
+  </header>
+
+  <!-- ==================== 1. EKRAN: GİRİŞ VE ÖĞRENCİ BİLGİLERİ ==================== -->
+  <main id="viewLanding" class="container">
+    <div id="resumeBanner" class="resume-banner hidden">
+      <div>
+        <strong>⏱️ Yarım Kalmış Sınav Oturumu Bulundu:</strong>
+        <span id="resumeText"></span>
+      </div>
+      <div class="karne-toolbar-group">
+        <button type="button" class="btn btn-primary btn-sm" id="btnResumeExam">Kaldığım Yerden Devam Et</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnDiscardSession">Oturumu Sil</button>
+      </div>
+    </div>
+
+    <div class="landing-grid">
+      <section class="card">
+        <h2>Öğrenci ve Okul Bilgileri</h2>
+        <p class="card-lead">Sınava başlamadan önce temel okul bilgilerinizi girin. Bilgiler A4 PDF karnenize ve öğretmeninizin Google E-Tablosuna işlenecektir.</p>
+
+        <form id="studentForm">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="inputFullName">Adı Soyadı *</label>
+              <input type="text" id="inputFullName" placeholder="Örn: Zeynep Kaya" required>
+            </div>
+            <div class="form-group full">
+              <label for="inputSchoolName">Okul Adı *</label>
+              <input type="text" id="inputSchoolName" placeholder="Örn: Alvarlıefe Anadolu Lisesi" required>
+            </div>
+            <div class="form-group">
+              <label for="inputClassName">Sınıf / Şube *</label>
+              <input type="text" id="inputClassName" placeholder="Örn: 12-A" required>
+            </div>
+            <div class="form-group">
+              <label for="inputSchoolNo">Okul Numarası *</label>
+              <input type="text" id="inputSchoolNo" placeholder="Örn: 412" required>
+            </div>
+            <div class="form-group">
+              <label for="inputTrack">Alan / YKS Hedefi</label>
+              <select id="inputTrack">
+                <option value="Sayısal (MF)">Sayısal (MF)</option>
+                <option value="Eşit Ağırlık (TM)">Eşit Ağırlık (TM)</option>
+                <option value="Sözel / Dil (TYT Odaklı)">Sözel / Dil (TYT Odaklı)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inputMode">Sınav Kapsamı</label>
+              <select id="inputMode">
+                <option value="full">Tam Tarama (9–11. Sınıf · 72 Soru)</option>
+                <option value="grade9">Sadece 9. Sınıf (TYT Temeli · 24 Soru)</option>
+                <option value="grade10">Sadece 10. Sınıf (TYT–AYT · 24 Soru)</option>
+                <option value="grade11">Sadece 11. Sınıf (AYT · 24 Soru)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rule-callout">
+            <strong>📏 Değerlendirme Ölçütü (%75 Başarı Kuralı):</strong><br>
+            Her bir MEB kazanımı <strong>4 özgün soru</strong> ile ölçülür. Bir kazanımın <strong>TAM (Gerçekleşti)</strong> sayılması için en az <strong>%75 başarı (3 veya 4 doğru)</strong> gerekir. %50 ve altı kazanımlar <strong>EKSİK</strong> olarak işaretlenir ve 12. sınıf telafi planına alınır.
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg">📝 Sınava Başla</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>MEB 9–11. Sınıf Matematik Müfredat Haritası</h2>
+        <p class="card-lead">12. sınıfa gelmiş bir öğrencinin TYT ve AYT başarısı için bilmesi gereken <strong>18 temel kazanım</strong> (her biri 4 soru · toplam 72 soru):</p>
+        <div id="curriculumPreview" class="curr-preview"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== 2. EKRAN: SINAV ==================== -->
+  <section id="viewExam" class="hidden">
+    <div class="exam-sticky-bar no-print">
+      <div class="exam-bar-left">
+        <span id="examStudentMeta" class="exam-student-meta"></span>
+        <span id="examModeBadge" class="exam-mode-badge"></span>
+      </div>
+      <div class="exam-bar-right">
+        <div class="timer-box">⏱️ <span id="examTimer">00:00</span></div>
+        <div class="progress-wrap">
+          <div id="examProgressText" class="progress-text">0 / 72 Cevaplandı</div>
+          <div class="progress-track"><div id="examProgressFill" class="progress-fill"></div></div>
+        </div>
+        <button type="button" class="btn btn-success btn-sm" id="btnFinishExam">✅ Sınavı Bitir ve Karne Oluştur</button>
+      </div>
+    </div>
+
+    <div class="exam-layout">
+      <article class="question-card">
+        <div class="q-header">
+          <div class="q-badges">
+            <span id="qCounter" class="q-counter">Soru 1 / 72</span>
+            <span id="qGradeBadge" class="grade-pill g-9">9. Sınıf</span>
+            <span id="qOutcomeBadge" class="q-outcome-badge">K9.1</span>
+          </div>
+          <span id="qExamTag" class="q-exam-tag">TYT · Temel</span>
+        </div>
+
+        <div id="qStem" class="q-stem"></div>
+        <div id="qSvgWrap" class="hidden"></div>
+        <div id="qOptions" class="q-options"></div>
+
+        <div class="q-footer">
+          <div class="q-footer-group">
+            <button type="button" class="btn btn-outline btn-sm" id="btnPrevQuestion">← Önceki</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnClearAnswer">Cevabı Temizle</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnFlagQuestion">🏳️ Sonra Bak</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnNextQuestion">Sonraki Soru →</button>
+        </div>
+      </article>
+
+      <aside class="palette-card">
+        <h3>Optik Gezinme Paleti</h3>
+        <div class="palette-legend">
+          <span>🟦 Cevaplandı</span>
+          <span>⬛ Aktif</span>
+          <span>🟨 Sonra Bak</span>
+        </div>
+        <div id="questionPalette"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== 3. EKRAN: A4 PDF KARNE & ÇÖZÜMLER ==================== -->
+  <section id="viewKarne" class="hidden">
+    <div class="karne-toolbar no-print">
+      <div class="karne-toolbar-group">
+        <button type="button" class="btn btn-primary" id="btnPrintPdf">🖨️ A4 PDF Karne İndir / Yazdır</button>
+        <button type="button" class="btn btn-success" id="btnSendSheetsManual">📊 Google E-Tabloya Gönder</button>
+        <button type="button" class="btn btn-outline" id="btnExportSingleCsv">📥 CSV İndir</button>
+      </div>
+      <div class="karne-toolbar-group">
+        <button type="button" class="btn btn-outline" id="btnToggleSolutions">📖 Çözümlü Cevap Anahtarını Göster</button>
+        <button type="button" class="btn btn-warning" id="btnNewStudent">🔄 Yeni Öğrenci</button>
+      </div>
+    </div>
+
+    <div id="sheetSyncBanner" class="sync-banner sync-warn no-print"></div>
+
+    <div id="karneMount"></div>
+
+    <section id="solutionsPanel" class="solutions-panel hidden no-print">
+      <div class="sol-toolbar">
+        <h3 style="margin:0;color:#0f2b46;">Çözümlü Soru İncelemesi</h3>
+        <div class="filter-pills">
+          <button type="button" class="btn btn-sm btn-outline filter-btn active" data-sol-filter="wrong">Yanlışlarım</button>
+          <button type="button" class="btn btn-sm btn-outline filter-btn" data-sol-filter="empty">Boşlarım</button>
+          <button type="button" class="btn btn-sm btn-outline filter-btn" data-sol-filter="all">Tüm Sorular</button>
+        </div>
+      </div>
+      <div id="solutionsList"></div>
+    </section>
+  </section>
+
+  <!-- SINAVI BİTİRME ONAY MODALI -->
+  <div id="finishModal" class="modal-backdrop hidden no-print">
+    <div class="modal-box modal-sm">
+      <div class="modal-head">
+        <h3>Sınavı Bitirmek İstiyor musunuz?</h3>
+      </div>
+      <div id="finishModalBody"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="btnCancelFinish">Sınava Dön</button>
+        <button type="button" class="btn btn-success" id="btnConfirmFinish">Evet, Bitir ve Karneyi Oluştur</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- E-TABLO & ÖĞRETMEN PANELİ MODALI -->
+  <div id="settingsModal" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>⚙️ Google E-Tablo Bağlantısı &amp; Öğretmen Paneli</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseSettings">✕ Kapat</button>
+      </div>
+
+      <div class="rule-callout" style="margin-top:0;">
+        <strong>📊 Sizin Adınıza Oluşturulan Google E-Tablo:</strong><br>
+        5 sekmeli (<code>Ogrenci_Sonuclari</code>, <code>Kazanim_Matrisi</code>, <code>Soru_Bazli_Cevaplar</code>, <code>MEB_Kazanim_Haritasi</code>, <code>Sinif_Analizi</code>) e-tablonuz hazır.<br>
+        <a id="settingsSpreadsheetLink" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline" style="margin-top:8px;">🔗 Google E-Tabloyu Aç</a>
+        <button type="button" class="btn btn-sm btn-primary" id="btnCopyGasCode" style="margin-top:8px;">📋 Apps Script Kodunu Kopyala</button>
+      </div>
+
+      <p style="font-size:13px;color:#475569;">
+        <strong>Canlı Kayıt Aktivasyonu (1 Kez):</strong> E-Tabloyu açıp <strong>Uzantılar → Apps Script</strong> bölümüne kopyaladığınız kodu yapıştırın, <strong>Dağıt → Yeni Dağıtım → Web Uygulaması (Erişim: Herkes)</strong> olarak yayınlayın ve verilen <code>.../exec</code> adresini aşağıya yapıştırın:
+      </p>
+
+      <div class="form-grid" style="margin-bottom:12px;">
+        <div class="form-group full">
+          <label for="settingsScriptUrl">Google Apps Script Web Uygulaması URL'si</label>
+          <input type="url" id="settingsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
+        <div class="form-group full">
+          <label for="settingsDefaultSchool">Varsayılan Okul Adı (Öğrenciler için otomatik dolar)</label>
+          <input type="text" id="settingsDefaultSchool" placeholder="Örn: Alvarlıefe Anadolu Lisesi">
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" id="btnSaveSettings">💾 Ayarları Kaydet</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnTestSheets">🔌 Bağlantıyı Test Et</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnExportAllCsv">📥 Tüm Kayıtları CSV İndir</button>
+      </div>
+      <div id="settingsTestResult" class="test-result"></div>
+
+      <hr style="margin:18px 0;border:none;border-top:1px solid #e2e8f0;">
+      <h4 style="margin:0 0 8px;color:#0f2b46;">Bu Bilgisayarda Kayıtlı Sınav Sonuçları</h4>
+      <div id="savedSubmissionsWrap"></div>
+    </div>
+  </div>
+
+  <script src="js/bundle.js"></script>
+</body>
+</html>

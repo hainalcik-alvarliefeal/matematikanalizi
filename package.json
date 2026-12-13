@@ -1,0 +1,10 @@
+{
+  "name": "meb-12-tyt-ayt-matematik-sinavi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build-bundle.mjs",
+    "verify": "node scripts/verify-exam.mjs"
+  }
+}
